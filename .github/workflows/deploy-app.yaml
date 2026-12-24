@@ -12,8 +12,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Extract reviewed release in build workspace
-        run: unzip -q PCAD-release-v1.0.1.zip
+      - name: Verify release and extract the browser application
+        run: |
+          echo '9fa379df7b20749c67b3eee66acc70635e4ae7220fcea16e67153c87dd2c1133  PCAD-release-v1.0.1.zip' | sha256sum --check -
+          unzip -q PCAD-release-v1.0.1.zip 'webapp/*'
       - uses: rstudio/shiny-workflows/setup-r-package@v1
         with:
           packages: |
