@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Extract reviewed release in build workspace
-        run: unzip -q PCAD-release-v1.0.0.zip
+        run: unzip -q PCAD-release-v1.0.1.zip
       - uses: rstudio/shiny-workflows/setup-r-package@v1
         with:
           packages: |
